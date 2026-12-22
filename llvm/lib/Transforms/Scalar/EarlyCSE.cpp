@@ -363,7 +363,11 @@ static bool isEqualImpl(SimpleValue LHS, SimpleValue RHS) {
       Value *X, *Y;
       if (match(CondL, m_Cmp(PredL, m_Value(X), m_Value(Y))) &&
           match(CondR, m_Cmp(PredR, m_Specific(X), m_Specific(Y))) &&
-          CmpInst::getInversePredicate(PredL) == PredR)
+          CmpInst::getInversePredicate(PredL) == PredR &&
+          PredL.hasSameSign() == PredR.hasSameSign() &&
+          (!isa<FCmpInst>(CondL) ||
+           cast<FCmpInst>(CondL)->getFastMathFlags() ==
+               cast<FCmpInst>(CondR)->getFastMathFlags()))
         return true;
     }
   }

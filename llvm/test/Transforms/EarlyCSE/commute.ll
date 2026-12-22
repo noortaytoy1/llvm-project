@@ -658,7 +658,8 @@ define i32 @select_invert_pred_samesign_mismatch(i8 %x, i8 %y, i32 %t, i32 %f) {
 ; CHECK-NEXT:    [[INVCOND:%.*]] = icmp uge i8 [[X]], [[Y]]
 ; CHECK-NEXT:    [[M1:%.*]] = select i1 [[COND]], i32 [[T:%.*]], i32 [[F:%.*]]
 ; CHECK-NEXT:    call void @use(i32 [[M1]])
-; CHECK-NEXT:    ret i32 [[M1]]
+; CHECK-NEXT:    [[M2:%.*]] = select i1 [[INVCOND]], i32 [[F]], i32 [[T]]
+; CHECK-NEXT:    ret i32 [[M2]]
 ;
   %cond = icmp samesign ult i8 %x, %y
   %invcond = icmp uge i8 %x, %y
@@ -692,7 +693,8 @@ define i32 @select_invert_pred_fmf_mismatch(float %x, float %y, i32 %t, i32 %f) 
 ; CHECK-NEXT:    [[INVCOND:%.*]] = fcmp uge float [[X]], [[Y]]
 ; CHECK-NEXT:    [[M1:%.*]] = select i1 [[COND]], i32 [[T:%.*]], i32 [[F:%.*]]
 ; CHECK-NEXT:    call void @use(i32 [[M1]])
-; CHECK-NEXT:    ret i32 [[M1]]
+; CHECK-NEXT:    [[M2:%.*]] = select i1 [[INVCOND]], i32 [[F]], i32 [[T]]
+; CHECK-NEXT:    ret i32 [[M2]]
 ;
   %cond = fcmp nnan olt float %x, %y
   %invcond = fcmp uge float %x, %y
